@@ -1,5 +1,5 @@
 // PATH: src/components/Testimonials.tsx
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SectionLabel, SectionHeading } from './ui';
@@ -99,6 +99,19 @@ export default function Testimonials() {
   const nextSlide = () => goToSlide((activeIndex + 1) % testimonials.length);
   const prevSlide = () => goToSlide((activeIndex - 1 + testimonials.length) % testimonials.length);
 
+  // Swipe horizontal (le carrousel ne répondait qu'aux boutons, vérifié sur téléphone réel).
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: TouchEvent) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    if (!touchStart.current) return;
+    const dx = e.changedTouches[0].clientX - touchStart.current.x;
+    const dy = e.changedTouches[0].clientY - touchStart.current.y;
+    touchStart.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? nextSlide : prevSlide)();
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -135,7 +148,9 @@ export default function Testimonials() {
 
         {/* Mobile Carousel */}
         <div className="md:hidden relative flex flex-col" style={{ flex: 1 }}>
-          <div ref={carouselRef} className="overflow-hidden" style={{ flex: 1 }}>
+          <div ref={carouselRef} className="overflow-hidden" style={{ flex: 1, touchAction: 'pan-y' }}
+               onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+               role="group" aria-roledescription="carrousel" aria-label="Témoignages">
             <div className="flex h-full">
               {testimonials.map((t) => (
                 <div key={t.name} className="carousel-card w-full flex-shrink-0">
@@ -148,7 +163,7 @@ export default function Testimonials() {
           {/* Navigation */}
           <button
             onClick={prevSlide}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 w-9 h-9 flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/10 rounded-full backdrop-blur-sm transition-colors"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/10 rounded-full backdrop-blur-sm transition-colors"
             aria-label="Précédent"
           >
             <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -157,7 +172,7 @@ export default function Testimonials() {
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-9 h-9 flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/10 rounded-full backdrop-blur-sm transition-colors"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/10 rounded-full backdrop-blur-sm transition-colors"
             aria-label="Suivant"
           >
             <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -166,12 +181,12 @@ export default function Testimonials() {
           </button>
 
           {/* Dots */}
-          <div className="flex justify-center gap-2 mt-5">
+          <div className="flex justify-center gap-0 mt-3">
             {testimonials.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goToSlide(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === activeIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/30 hover:bg-white/50'}`}
+                className={`h-1.5 box-content p-[9px] bg-clip-content rounded-full transition-all duration-300 ${i === activeIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/30 hover:bg-white/50'}`}
                 aria-label={`Témoignage ${i + 1}`}
               />
             ))}

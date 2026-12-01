@@ -585,6 +585,9 @@ function MobileSlider({ consultations, onOpen }: { consultations: Consultation[]
         ref={trackRef}
         onScroll={handleScroll}
         className="mobile-slider-track"
+        tabIndex={0}
+        role="region"
+        aria-label="Consultations (faire défiler)"
         style={{
           display: 'flex',
           overflowX: 'auto',

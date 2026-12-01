@@ -64,14 +64,15 @@ export default function Header() {
           <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs md:text-[11px] text-stone-400">
             <a
               href="mailto:contact@osteeoparis.fr"
-              className="flex items-center gap-1.5 hover:text-stone-200 transition-colors"
+              aria-label="contact@osteeoparis.fr"
+              className="flex items-center gap-1.5 py-1.5 hover:text-stone-200 transition-colors"
             >
               <Mail size={11} />
               <span className="hidden sm:inline">contact@osteeoparis.fr</span>
             </a>
             <a
               href="tel:+33142345678"
-              className="flex items-center gap-1.5 hover:text-stone-200 transition-colors"
+              className="flex items-center gap-1.5 py-1.5 hover:text-stone-200 transition-colors"
             >
               <Phone size={11} />
               01 42 34 56 78

@@ -60,7 +60,7 @@ export default function Hero() {
         {/* Image — prend 52% de la hauteur dispo */}
         <div ref={imageRef} className="relative overflow-hidden shrink-0" style={{ height: '52%' }}>
           <img
-            src="/assets/osteopathie-lille_verticale.png"
+            src="/assets/osteopathie-lille_verticale.webp"
             alt="Consultation ostéopathique – cabinet OstéoParis"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: 'center 25%' }}
@@ -76,7 +76,7 @@ export default function Hero() {
             <p
               data-hero-label
               className="text-xs md:text-[8px] tracking-[0.28em] uppercase mb-1"
-              style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sage)' }}
+              style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sage-ink)' }}
             >
               Ostéopathie · Santé · Bien-être
             </p>
@@ -88,7 +88,7 @@ export default function Hero() {
             >
               <div className="line-reveal"><span className="line-inner inline-block">Retrouvez</span></div>
               <div className="line-reveal"><span className="line-inner inline-block font-semibold italic">l'équilibre</span></div>
-              <div className="line-reveal"><span className="line-inner inline-block font-light text-stone-500">de votre corps</span></div>
+              <div className="line-reveal"><span className="line-inner inline-block font-light text-stone-600">de votre corps</span></div>
             </h1>
 
             <p
@@ -161,7 +161,7 @@ export default function Hero() {
           >
             <div className="line-reveal"><span className="line-inner inline-block">Retrouvez</span></div>
             <div className="line-reveal"><span className="line-inner inline-block font-semibold italic">l'équilibre</span></div>
-            <div className="line-reveal"><span className="line-inner inline-block font-light text-stone-500">de votre corps</span></div>
+            <div className="line-reveal"><span className="line-inner inline-block font-light text-stone-600">de votre corps</span></div>
           </h1>
 
           <p
@@ -214,7 +214,7 @@ export default function Hero() {
         {/* Image side */}
         <div ref={imageRef} className="relative order-1 md:order-2 h-72 md:h-auto overflow-hidden">
           <img
-            src="/assets/osteopathie-lille_verticale.png"
+            src="/assets/osteopathie-lille_verticale.webp"
             alt="Consultation ostéopathique – cabinet OstéoParis"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ transformOrigin: 'center center' }}
