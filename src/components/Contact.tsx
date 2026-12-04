@@ -1,6 +1,7 @@
 // PATH: src/components/Contact.tsx
 import { useState, useRef, useEffect } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, ChevronDown } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import RdvForm from './RdvForm';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SectionLabel, SectionHeading } from './ui/SectionHeading';
@@ -48,7 +49,6 @@ const motifs = [
 ];
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
   const [mobileTab, setMobileTab] = useState<'info' | 'form'>('info');
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -67,10 +67,6 @@ export default function Contact() {
     return () => ctx.revert();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <section
@@ -106,7 +102,7 @@ export default function Contact() {
                 color: mobileTab === tab ? 'var(--color-cream)' : '#78716c',
               }}
             >
-              {tab === 'info' ? 'Infos & Horaires' : 'Formulaire'}
+              {tab === 'info' ? 'Infos & Horaires' : 'Réserver'}
             </button>
           ))}
         </div>
@@ -119,7 +115,7 @@ export default function Contact() {
                 className="text-stone-500 text-[13px] leading-relaxed mb-5"
                 style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}
               >
-                Contactez le cabinet par téléphone ou via le formulaire. Confirmation sous 24h.
+                Choisissez votre créneau en ligne ou appelez le cabinet.
               </p>
 
               {/* Contact infos */}
@@ -175,102 +171,12 @@ export default function Contact() {
                 className="w-full bg-[var(--color-ink)] text-[var(--color-cream)] text-xs md:text-[10px] py-4 uppercase tracking-widest"
                 style={{ fontFamily: 'var(--font-body)' }}
               >
-                Envoyer un message →
+                Prendre rendez-vous →
               </button>
             </div>
           ) : (
             <div>
-              {submitted ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div
-                    className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
-                    style={{ background: 'var(--color-sage-light)' }}
-                  >
-                    <Send size={22} style={{ color: 'var(--color-sage)' }} />
-                  </div>
-                  <h3 className="text-2xl text-stone-800 mb-3" style={{ fontFamily: 'var(--font-display)', fontWeight: 500 }}>
-                    Message envoyé !
-                  </h3>
-                  <p className="text-stone-500 text-sm" style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}>
-                    Nous vous confirmerons votre rendez-vous dans les 24 heures.
-                  </p>
-                </div>
-              ) : (
-                <form className="space-y-3.5" onSubmit={handleSubmit}>
-                  <div className="grid grid-cols-2 gap-3">
-                    {['Prénom', 'Nom'].map((label) => (
-                      <div key={label}>
-                        <label className="block text-xs md:text-[9px] uppercase tracking-widest text-stone-400 mb-1" style={{ fontFamily: 'var(--font-body)' }}>
-                          {label}
-                        </label>
-                        <input
-                          type="text"
-                          className="w-full border border-stone-200 bg-[var(--color-cream)] px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:border-stone-400"
-                          placeholder={label === 'Prénom' ? 'Arthur' : 'Pales'}
-                          style={{ fontFamily: 'var(--font-body)' }}
-                        />
-                      </div>
-                    ))}
-                  </div>
-
-                  <div>
-                    <label className="block text-xs md:text-[9px] uppercase tracking-widest text-stone-400 mb-1" style={{ fontFamily: 'var(--font-body)' }}>Email</label>
-                    <input
-                      type="email"
-                      required
-                      className="w-full border border-stone-200 bg-[var(--color-cream)] px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:border-stone-400"
-                      placeholder="sophie@exemple.fr"
-                      style={{ fontFamily: 'var(--font-body)' }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs md:text-[9px] uppercase tracking-widest text-stone-400 mb-1" style={{ fontFamily: 'var(--font-body)' }}>Téléphone</label>
-                    <input
-                      type="tel"
-                      className="w-full border border-stone-200 bg-[var(--color-cream)] px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:border-stone-400"
-                      placeholder="06 XX XX XX XX"
-                      style={{ fontFamily: 'var(--font-body)' }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs md:text-[9px] uppercase tracking-widest text-stone-400 mb-1" style={{ fontFamily: 'var(--font-body)' }}>Motif</label>
-                    <div className="relative">
-                      <select
-                        className="w-full border border-stone-200 bg-[var(--color-cream)] px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:border-stone-400 appearance-none pr-8"
-                        style={{ fontFamily: 'var(--font-body)' }}
-                      >
-                        <option value="">Choisissez un motif</option>
-                        {motifs.map((m) => <option key={m}>{m}</option>)}
-                      </select>
-                      <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs md:text-[9px] uppercase tracking-widest text-stone-400 mb-1" style={{ fontFamily: 'var(--font-body)' }}>Message</label>
-                    <textarea
-                      rows={3}
-                      className="w-full border border-stone-200 bg-[var(--color-cream)] px-3 py-2.5 text-sm text-stone-700 focus:outline-none focus:border-stone-400 resize-none"
-                      placeholder="Décrivez brièvement votre problème et vos disponibilités..."
-                      style={{ fontFamily: 'var(--font-body)' }}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-[var(--color-ink)] text-[var(--color-cream)] text-xs md:text-[10px] py-4 uppercase tracking-widest flex items-center justify-center gap-2"
-                    style={{ fontFamily: 'var(--font-body)' }}
-                  >
-                    <Send size={12} /> Envoyer ma demande
-                  </button>
-
-                  <p className="text-center text-xs md:text-[10px] text-stone-400" style={{ fontFamily: 'var(--font-body)' }}>
-                    Données traitées conformément au RGPD.
-                  </p>
-                </form>
-              )}
+              <RdvForm motifs={motifs} />
             </div>
           )}
         </div>
@@ -287,8 +193,8 @@ export default function Contact() {
                 <em style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>rendez-vous</em>
               </SectionHeading>
               <p className="text-stone-500 text-sm leading-relaxed mb-10" style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}>
-                Contactez le cabinet par téléphone ou via le formulaire.
-                Nous vous rappelons dans les 24 heures pour confirmer votre créneau.
+                Choisissez votre créneau en ligne : il est réservé immédiatement.
+                Vous pouvez aussi appeler le cabinet.
                 Consultations sur rendez-vous uniquement.
               </p>
 
@@ -348,56 +254,8 @@ export default function Contact() {
 
             <div data-contact-form>
               <div className="bg-white p-8 border border-stone-100 shadow-sm">
-                {submitted ? (
-                  <div className="text-center py-12">
-                    <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5" style={{ background: 'var(--color-sage-light)' }}>
-                      <Send size={22} style={{ color: 'var(--color-sage)' }} />
-                    </div>
-                    <h3 className="text-2xl text-stone-800 mb-3" style={{ fontFamily: 'var(--font-display)', fontWeight: 500 }}>Message envoyé !</h3>
-                    <p className="text-stone-500 text-sm" style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}>
-                      Nous vous confirmerons votre rendez-vous dans les 24 heures.
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <h3 className="text-2xl text-stone-800 mb-6" style={{ fontFamily: 'var(--font-display)', fontWeight: 500 }}>Envoyer un message</h3>
-                    <form className="space-y-4" onSubmit={handleSubmit}>
-                      <div className="grid grid-cols-2 gap-4">
-                        {['Prénom', 'Nom'].map((label) => (
-                          <div key={label}>
-                            <label className="block text-xs md:text-[10px] uppercase tracking-widest text-stone-400 mb-1.5" style={{ fontFamily: 'var(--font-body)' }}>{label}</label>
-                            <input type="text" className="w-full border border-stone-200 bg-[var(--color-cream)] px-4 py-3 text-sm text-stone-700 focus:outline-none focus:border-stone-400" placeholder={label === 'Prénom' ? 'Arthur' : 'Pales'} style={{ fontFamily: 'var(--font-body)' }} />
-                          </div>
-                        ))}
-                      </div>
-                      <div>
-                        <label className="block text-xs md:text-[10px] uppercase tracking-widest text-stone-400 mb-1.5" style={{ fontFamily: 'var(--font-body)' }}>Email</label>
-                        <input type="email" required className="w-full border border-stone-200 bg-[var(--color-cream)] px-4 py-3 text-sm text-stone-700 focus:outline-none focus:border-stone-400" placeholder="sophie@exemple.fr" style={{ fontFamily: 'var(--font-body)' }} />
-                      </div>
-                      <div>
-                        <label className="block text-xs md:text-[10px] uppercase tracking-widest text-stone-400 mb-1.5" style={{ fontFamily: 'var(--font-body)' }}>Téléphone</label>
-                        <input type="tel" className="w-full border border-stone-200 bg-[var(--color-cream)] px-4 py-3 text-sm text-stone-700 focus:outline-none focus:border-stone-400" placeholder="06 XX XX XX XX" style={{ fontFamily: 'var(--font-body)' }} />
-                      </div>
-                      <div>
-                        <label className="block text-xs md:text-[10px] uppercase tracking-widest text-stone-400 mb-1.5" style={{ fontFamily: 'var(--font-body)' }}>Motif de consultation</label>
-                        <select className="w-full border border-stone-200 bg-[var(--color-cream)] px-4 py-3 text-sm text-stone-700 focus:outline-none focus:border-stone-400" style={{ fontFamily: 'var(--font-body)' }}>
-                          <option value="">Choisissez un motif</option>
-                          {motifs.map((m) => <option key={m}>{m}</option>)}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-xs md:text-[10px] uppercase tracking-widest text-stone-400 mb-1.5" style={{ fontFamily: 'var(--font-body)' }}>Message</label>
-                        <textarea rows={4} className="w-full border border-stone-200 bg-[var(--color-cream)] px-4 py-3 text-sm text-stone-700 focus:outline-none focus:border-stone-400 resize-none" placeholder="Décrivez brièvement votre problème et vos disponibilités..." style={{ fontFamily: 'var(--font-body)' }} />
-                      </div>
-                      <button type="submit" className="w-full bg-[var(--color-ink)] text-[var(--color-cream)] text-xs md:text-[11px] px-8 py-4 uppercase tracking-widest hover:bg-stone-700 transition-colors flex items-center justify-center gap-3" style={{ fontFamily: 'var(--font-body)' }}>
-                        <Send size={13} /> Envoyer ma demande
-                      </button>
-                      <p className="text-center text-xs md:text-[11px] text-stone-400" style={{ fontFamily: 'var(--font-body)' }}>
-                        Vos données sont traitées conformément au RGPD et ne sont jamais transmises à des tiers.
-                      </p>
-                    </form>
-                  </>
-                )}
+                <h3 className="text-2xl text-stone-800 mb-6" style={{ fontFamily: 'var(--font-display)', fontWeight: 500 }}>Réserver en ligne</h3>
+                <RdvForm motifs={motifs} />
               </div>
             </div>
           </div>
