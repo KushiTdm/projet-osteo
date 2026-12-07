@@ -30,8 +30,8 @@ const contactInfos = [
   {
     icon: Mail,
     label: 'Email',
-    content: 'contact@osteeoparis.fr',
-    href: 'mailto:contact@osteeoparis.fr',
+    content: 'contact@osteoparis.fr',
+    href: 'mailto:contact@osteoparis.fr',
   },
 ];
 

@@ -49,9 +49,9 @@ export default function Footer() {
             <Phone size={12} className="shrink-0 text-stone-600" />
             01 42 34 56 78
           </a>
-          <a href="mailto:contact@osteeoparis.fr" className="flex items-center gap-2.5 text-[12px] text-stone-500 hover:text-stone-300 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>
+          <a href="mailto:contact@osteoparis.fr" className="flex items-center gap-2.5 text-[12px] text-stone-500 hover:text-stone-300 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>
             <Mail size={12} className="shrink-0 text-stone-600" />
-            contact@osteeoparis.fr
+            contact@osteoparis.fr
           </a>
         </div>
 
@@ -151,7 +151,7 @@ export default function Footer() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail size={14} className="shrink-0 text-stone-500" />
-                  <a href="mailto:contact@osteeoparis.fr" className="text-[12px] text-stone-500 hover:text-stone-200 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>contact@osteeoparis.fr</a>
+                  <a href="mailto:contact@osteoparis.fr" className="text-[12px] text-stone-500 hover:text-stone-200 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>contact@osteoparis.fr</a>
                 </li>
               </ul>
               <a

@@ -63,12 +63,12 @@ export default function Header() {
         <div className="py-2 px-6">
           <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs md:text-[11px] text-stone-400">
             <a
-              href="mailto:contact@osteeoparis.fr"
-              aria-label="contact@osteeoparis.fr"
+              href="mailto:contact@osteoparis.fr"
+              aria-label="contact@osteoparis.fr"
               className="flex items-center gap-1.5 py-1.5 hover:text-stone-200 transition-colors"
             >
               <Mail size={11} />
-              <span className="hidden sm:inline">contact@osteeoparis.fr</span>
+              <span className="hidden sm:inline">contact@osteoparis.fr</span>
             </a>
             <a
               href="tel:+33142345678"
