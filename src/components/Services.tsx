@@ -31,7 +31,7 @@ const consultations: Consultation[] = [
     icon: Star,
     title: "Consultation d'ostéopathie adulte",
     shortTitle: 'Adulte',
-    tag: 'Douleurs & mobilité',
+    tag: 'Douleurs et mobilité',
     price: '80 €',
     duration: '45 – 60 min',
     keywords: 'mal de dos · cervicalgie · lombalgie · posture · stress',
@@ -54,7 +54,7 @@ const consultations: Consultation[] = [
     icon: Dumbbell,
     title: "Consultation d'ostéopathie du sportif",
     shortTitle: 'Sportif',
-    tag: 'Sport & performance',
+    tag: 'Sport et performance',
     price: '80 €',
     duration: '45 – 60 min',
     keywords: 'récupération sportive · prévention blessure · performance',
@@ -75,8 +75,8 @@ const consultations: Consultation[] = [
     id: 'nourrisson',
     number: '02',
     icon: Baby,
-    title: "Consultation d'ostéopathie enfant & nourrisson",
-    shortTitle: 'Enfant & nourrisson',
+    title: "Consultation d'ostéopathie enfant et nourrisson",
+    shortTitle: 'Enfant et nourrisson',
     tag: 'Pédiatrie',
     price: '70 €',
     duration: '30 – 45 min',
@@ -99,7 +99,7 @@ const consultations: Consultation[] = [
     icon: HeartHandshake,
     title: "Consultation d'ostéopathie femme enceinte",
     shortTitle: 'Grossesse',
-    tag: 'Grossesse & périnatal',
+    tag: 'Grossesse et périnatal',
     price: '70 €',
     duration: '45 min',
     keywords: 'grossesse · douleur bassin · périnatal',
@@ -229,7 +229,8 @@ function useParticleCard(ref: React.RefObject<HTMLDivElement>, enabled: boolean)
 function BentoCard({ consultation, onOpen }: { consultation: Consultation; onOpen: (c: Consultation) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const Icon = consultation.icon;
-  useParticleCard(ref, true);
+  // Particules et lueur au survol retirées (effet « généré par IA ») : la carte zoome seulement sur sa photo
+  useParticleCard(ref, false);
 
   return (
     <article
@@ -250,7 +251,6 @@ function BentoCard({ consultation, onOpen }: { consultation: Consultation; onOpe
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1a1208]/95 via-[#1a1208]/55 to-[#1a1208]/5" />
       </div>
-      <div className="bento-glow-border" />
       <div className="relative z-10 h-full flex flex-col justify-between p-4 md:p-6">
         <div className="flex items-start justify-between gap-2">
           <span
@@ -292,7 +292,7 @@ function BentoCard({ consultation, onOpen }: { consultation: Consultation; onOpe
             className="flex items-center gap-1.5 text-xs md:text-[10px] uppercase tracking-widest transition-all duration-300 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0"
             style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sage-light)' }}
           >
-            Voir & réserver <ArrowRight size={9} />
+            Voir et réserver <ArrowRight size={9} />
           </div>
         </div>
       </div>
@@ -652,7 +652,7 @@ function MobileSlider({ consultations, onOpen }: { consultations: Consultation[]
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontFamily: 'var(--font-body)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-sage-light)' }}>
-                  Voir & réserver <ArrowRight size={8} />
+                  Voir et réserver <ArrowRight size={8} />
                 </div>
               </div>
             </div>

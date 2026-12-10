@@ -79,7 +79,7 @@ export default function Contact() {
       <div className="md:hidden flex flex-col" style={{ flex: 1 }}>
         {/* Header */}
         <div className="px-5 pt-8 pb-4">
-          <SectionLabel>Contact & Rendez-vous</SectionLabel>
+          <SectionLabel>Contact et Rendez-vous</SectionLabel>
           <h2
             className="leading-tight text-stone-800 mt-1"
             style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 7vw, 2.5rem)' }}
@@ -102,7 +102,7 @@ export default function Contact() {
                 color: mobileTab === tab ? 'var(--color-cream)' : '#78716c',
               }}
             >
-              {tab === 'info' ? 'Infos & Horaires' : 'Réserver'}
+              {tab === 'info' ? 'Infos et Horaires' : 'Réserver'}
             </button>
           ))}
         </div>
@@ -187,7 +187,7 @@ export default function Contact() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-16">
             <div data-contact-info>
-              <SectionLabel>Contact & Rendez-vous</SectionLabel>
+              <SectionLabel>Contact et Rendez-vous</SectionLabel>
               <SectionHeading className="text-4xl md:text-5xl mt-1 mb-5">
                 Prenez{' '}
                 <em style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>rendez-vous</em>

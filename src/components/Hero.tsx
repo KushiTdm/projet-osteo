@@ -96,7 +96,7 @@ export default function Hero() {
               className="text-stone-500 text-xs md:text-[10px] leading-snug"
               style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}
             >
-              Soins ostéopathiques d'excellence au cœur de Paris. Techniques douces et précises pour soulager vos douleurs.
+              Ostéopathie à Paris 11e pour adultes, sportifs, femmes enceintes et enfants. Séance de 45 minutes, sur rendez-vous.
             </p>
           </div>
 
@@ -169,9 +169,9 @@ export default function Hero() {
             className="text-stone-500 leading-relaxed mb-10 max-w-sm text-sm md:text-[15px]"
             style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}
           >
-            Soins ostéopathiques d'excellence au cœur de Paris. Une écoute attentive,
-            des techniques douces et précises pour soulager durablement vos douleurs
-            et restaurer votre plein potentiel.
+            Ostéopathie à Paris 11e pour adultes, sportifs, femmes enceintes et enfants.
+            Une séance de 45 minutes commence par un bilan de vos douleurs
+            et de vos habitudes, puis un traitement adapté.
           </p>
 
           <div data-hero-btns className="flex flex-wrap gap-4 mb-14">

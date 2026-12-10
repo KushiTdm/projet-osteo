@@ -11,7 +11,7 @@ const today = () => { const d = new Date(); return new Date(d.getTime() - d.getT
 const FALLBACK: Service[] = [
   { slug: 'adulte', name: 'Consultation adulte', price: 80, duration_min: 60 },
   { slug: 'sportif', name: 'Consultation du sportif', price: 80, duration_min: 60 },
-  { slug: 'enfant', name: 'Enfant & nourrisson', price: 70, duration_min: 45 },
+  { slug: 'enfant', name: 'Enfant et nourrisson', price: 70, duration_min: 45 },
   { slug: 'femme-enceinte', name: 'Femme enceinte', price: 70, duration_min: 45 },
   { slug: 'domicile', name: 'Consultation à domicile', price: 100, duration_min: 60 },
 ];

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const highlights = [
   'Diplômée du Collège Ostéopathique Européen (D.O.)',
   "Membre de la Chambre Nationale des Ostéopathes",
-  'Spécialisée en ostéopathie pédiatrique & du sportif',
+  'Spécialisée en ostéopathie pédiatrique et du sportif',
   'Formation continue en ostéopathie crânio-sacrée',
   "Plus de 10 ans d'expérience clinique à Paris",
 ];

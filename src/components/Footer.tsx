@@ -5,13 +5,13 @@ const navLinks = [
   { label: 'Accueil', href: '#accueil' },
   { label: 'À propos', href: '#propos' },
   { label: 'Nos soins', href: '#soins' },
-  { label: 'Contact & RDV', href: '#contact' },
+  { label: 'Contact et RDV', href: '#contact' },
 ];
 
 const soinsLinks = [
   "Consultation d'ostéopathie adulte",
   "Consultation d'ostéopathie du sportif",
-  "Consultation d'ostéopathie enfant & nourrisson",
+  "Consultation d'ostéopathie enfant et nourrisson",
   "Consultation d'ostéopathie femme enceinte",
   "Consultation d'ostéopathie à domicile",
 ];

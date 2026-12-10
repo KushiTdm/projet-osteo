@@ -19,7 +19,7 @@ const testimonials = [
     role: 'Triathlète amateur',
     quote:
       "Suivi régulier en tant que sportif. Après une fracture de fatigue du tibia, les séances d'ostéopathie du sportif m'ont permis de reprendre l'entraînement plus tôt que prévu, et sans rechute. Expertise et bienveillance au rendez-vous.",
-    rating: 5,
+    rating: 4,
   },
   {
     name: 'Camille D.',
@@ -33,7 +33,7 @@ const testimonials = [
     role: 'Cadre, télétravail intensif',
     quote:
       "Les douleurs cervicales dues au télétravail avaient envahi mon quotidien. Trois séances ont suffi pour retrouver une mobilité complète. Je recommande ce cabinet les yeux fermés à mes collègues.",
-    rating: 5,
+    rating: 4,
   },
 ];
 
