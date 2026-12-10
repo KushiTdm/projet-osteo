@@ -532,13 +532,6 @@ function ConsultationModal({ consultation, onClose }: { consultation: Consultati
                 >
                   <ArrowRight size={11} /> Prendre rendez-vous
                 </button>
-                <a
-                  href="tel:+33142345678"
-                  className="flex-1 border border-stone-200 text-stone-600 text-xs md:text-[10px] py-4 px-5 uppercase tracking-widest hover:bg-stone-50 transition-colors text-center"
-                  style={{ fontFamily: 'var(--font-body)' }}
-                >
-                  01 42 34 56 78
-                </a>
               </div>
             </>
           ) : (

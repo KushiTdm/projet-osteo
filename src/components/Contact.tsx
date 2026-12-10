@@ -1,6 +1,6 @@
 // PATH: src/components/Contact.tsx
 import { useState, useRef, useEffect } from 'react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Mail, MapPin, Clock } from 'lucide-react';
 import RdvForm from './RdvForm';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -22,16 +22,10 @@ const contactInfos = [
     href: 'https://maps.google.com/?q=12+Rue+de+la+Santé+75005+Paris',
   },
   {
-    icon: Phone,
-    label: 'Téléphone',
-    content: '01 42 34 56 78',
-    href: 'tel:+33142345678',
-  },
-  {
     icon: Mail,
     label: 'Email',
-    content: 'contact@osteoparis.fr',
-    href: 'mailto:contact@osteoparis.fr',
+    content: 'contact@cabinet-osteo.example',
+    href: 'mailto:contact@cabinet-osteo.example',
   },
 ];
 

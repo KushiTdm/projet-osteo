@@ -1,5 +1,5 @@
 // PATH: src/components/Footer.tsx
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 const navLinks = [
   { label: 'Accueil', href: '#accueil' },
@@ -45,13 +45,9 @@ export default function Footer() {
             <MapPin size={12} className="shrink-0 text-stone-600" />
             12 Rue de la Santé, 75005 Paris – Métro Glacière
           </a>
-          <a href="tel:+33142345678" className="flex items-center gap-2.5 text-[12px] text-stone-500 hover:text-stone-300 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>
-            <Phone size={12} className="shrink-0 text-stone-600" />
-            01 42 34 56 78
-          </a>
-          <a href="mailto:contact@osteoparis.fr" className="flex items-center gap-2.5 text-[12px] text-stone-500 hover:text-stone-300 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>
+          <a href="mailto:contact@cabinet-osteo.example" className="flex items-center gap-2.5 text-[12px] text-stone-500 hover:text-stone-300 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>
             <Mail size={12} className="shrink-0 text-stone-600" />
-            contact@osteoparis.fr
+            contact@cabinet-osteo.example
           </a>
         </div>
 
@@ -146,12 +142,8 @@ export default function Footer() {
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Phone size={14} className="shrink-0 text-stone-500" />
-                  <a href="tel:+33142345678" className="text-[12px] text-stone-500 hover:text-stone-200 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>01 42 34 56 78</a>
-                </li>
-                <li className="flex items-center gap-2.5">
                   <Mail size={14} className="shrink-0 text-stone-500" />
-                  <a href="mailto:contact@osteoparis.fr" className="text-[12px] text-stone-500 hover:text-stone-200 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>contact@osteoparis.fr</a>
+                  <a href="mailto:contact@cabinet-osteo.example" className="text-[12px] text-stone-500 hover:text-stone-200 transition-colors" style={{ fontFamily: 'var(--font-body)' }}>contact@cabinet-osteo.example</a>
                 </li>
               </ul>
               <a
