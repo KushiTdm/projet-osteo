@@ -229,7 +229,8 @@ export default function Contact() {
 
               <div className="mt-8 h-40 bg-stone-200 overflow-hidden relative">
                 <img
-                  src="https://images.pexels.com/photos/3617500/pexels-photo-3617500.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  src="/assets/quartier-paris-5e.webp"
+                  loading="lazy"
                   alt="Quartier du cabinet – Paris 5e"
                   className="w-full h-full object-cover opacity-60"
                 />
