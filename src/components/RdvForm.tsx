@@ -101,7 +101,7 @@ export default function RdvForm({ motifs }: { motifs: string[] }) {
         <Send size={13} /> {sending ? 'Réservation…' : 'Réserver ce créneau'}
       </button>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <p className="text-center text-[11px] text-stone-500">Démonstration NeuraWeb : n’indiquez aucune donnée de santé ni donnée réelle. Tout est effacé sous 1 h.</p>
+      <p className="text-center text-[11px] text-stone-500">N’indiquez ici aucune information médicale : nous en parlerons pendant la séance. Vos informations servent uniquement à traiter cette demande et sont effacées automatiquement sous 1 heure.</p>
     </form>
   );
 }
